@@ -9,7 +9,7 @@ pipeline {
 
     environment {
         // CHANGE THIS to your own test repo link
-        TEST_REPO   = 'https://github.com/YOUR_GITHUB_USERNAME/notes-app-tests.git'
+        TEST_REPO   = 'https://github.com/amna-sohail/notes-app-tests.git'
         APP_URL     = 'http://localhost:3000'
         TEST_IMAGE  = 'markhobson/maven-chrome:latest'
     }
