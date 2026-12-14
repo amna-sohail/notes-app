@@ -1,0 +1,13 @@
+{
+  "name": "student-notes-app",
+  "version": "1.0.0",
+  "description": "Simple Student Notes web app (Node.js + Express + MySQL) for CSC418 Assignment 3",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.11.0"
+  }
+}

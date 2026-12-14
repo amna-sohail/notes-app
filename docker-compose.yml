@@ -1,0 +1,39 @@
+# Runs the app and its MySQL database as two containers.
+# Project name is set by the Jenkinsfile with "-p notes-app".
+services:
+  db:
+    image: mysql:8.0
+    container_name: notes-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: notes_db
+      MYSQL_USER: notes_user
+      MYSQL_PASSWORD: notes_pass
+    volumes:
+      - notes-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: notes-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: notes_user
+      DB_PASSWORD: notes_pass
+      DB_NAME: notes_db
+      PORT: 3000
+    ports:
+      - "3000:3000"
+
+volumes:
+  notes-data:
