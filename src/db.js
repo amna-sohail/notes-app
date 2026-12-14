@@ -7,6 +7,7 @@ const config = {
   user: process.env.DB_USER || 'notes_user',
   password: process.env.DB_PASSWORD || 'notes_pass',
   database: process.env.DB_NAME || 'notes_db',
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
 };
